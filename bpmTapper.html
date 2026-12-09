@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+            font-size: 24px;
+            padding: 25px 50px;
+            margin: 20px 10px;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        body {
+            background-color: lavenderblush;
+            margin-top: 100px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>BPM Tapper</h1>
+
+    <button id="tapBtn">Click Here</button>
+    <button id="resetBtn">Reset</button>
+
+    <p id="bpmDisplay">BPM:</p>
+    <p id="clickCount">Clicks:</p>
+
+    
+
+    <script>
+
+        // Querying the DOM
+        const tapBtn = document.getElementById("tapBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const bpmDisplay = document.getElementById("bpmDisplay");
+        const clickCount = document.getElementById("clickCount");
+
+        let clicks = [];
+
+        //Write the functions
+
+        function getBpm () {
+
+            const now = new Date().getTime();
+            clicks.push(now);
+            clickCount.textContent = "Clicks: " + clicks.length;
+
+            if (clicks.length >= 10) {
+                const totalTime = clicks[clicks.length - 1] - clicks[0];
+                const numOfIntervals = clicks.length - 1;
+                const averageMs = totalTime / numOfIntervals;
+                const bpm = Math.round(60000 / averageMs);
+                bpmDisplay.textContent = "BPM: " + bpm;
+
+            }
+
+        }
+
+        function resetBpm () {
+            clicks = [];
+            clickCount.textContent = "Clicks: ";
+            bpmDisplay.textContent = "BPM: "
+        }
+
+        //Add Event Listeners
+        tapBtn.addEventListener("click", getBpm);
+        resetBtn.addEventListener("click", resetBpm);
+    </script>
+</body>
+</html>
